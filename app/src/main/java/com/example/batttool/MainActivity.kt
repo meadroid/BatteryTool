@@ -12,7 +12,6 @@ import android.provider.Settings
 import android.view.Gravity
 import android.view.View
 import android.widget.EditText
-import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -128,7 +127,7 @@ class MainActivity : Activity() {
         return row
     }
 
-    /** 单个状态列：圆点 + 文字，亮绿点 = 生效 */
+    /** 单个状态列：圆点 + 文字，绿点 = 生效，红点 = 未生效 */
     private fun stateCol(name: String, on: Boolean, onClick: () -> Unit): View {
         return LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -139,13 +138,13 @@ class MainActivity : Activity() {
             addView(TextView(this@MainActivity).apply {
                 text = "●"
                 textSize = 20f
-                setTextColor(if (on) 0xFF4CAF50.toInt() else 0xFFCCCCCC.toInt())
+                setTextColor(if (on) 0xFF4CAF50.toInt() else 0xFFE53935.toInt())
                 gravity = Gravity.CENTER
             })
             addView(TextView(this@MainActivity).apply {
                 text = name
                 textSize = 10f
-                setTextColor(if (on) 0xFF4CAF50.toInt() else 0xFFAAAAAA.toInt())
+                setTextColor(if (on) 0xFF4CAF50.toInt() else 0xFFE53935.toInt())
                 gravity = Gravity.CENTER
             })
         }
