@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item android:id="@+id/action_system_list"
+        android:title="打开系统 Doze 白名单" />
+
+    <item android:id="@+id/action_self_auth"
+        android:title="授权弹窗权限" />
+
+    <item android:id="@+id/action_refresh"
+        android:title="刷新列表" />
+</menu>
