@@ -28,7 +28,6 @@ class MainActivity : Activity() {
     private lateinit var powerMgr: PowerManager
     private lateinit var searchBox: EditText
 
-    // 状态列标题
     private val colNames = arrayOf("允许后台运行", "优化", "无限制")
 
     // ===== 深浅色自适应统一配色 =====
@@ -36,19 +35,27 @@ class MainActivity : Activity() {
         (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
                 Configuration.UI_MODE_NIGHT_YES
     }
-    private val bgColor   = if (isDark) 0xFF121212.toInt() else 0xFFFAFAFA.toInt() // 背景
-    private val cardColor = if (isDark) 0xFF1E1E1E.toInt() else Color.WHITE        // 搜索框/按钮底色
-    private val mainText  = if (isDark) 0xFFEEEEEE.toInt() else 0xFF212121.toInt() // 主文字
-    private val subText   = if (isDark) 0xFF9E9E9E.toInt() else 0xFF757575.toInt() // 次要文字
-    private val lineColor = if (isDark) 0xFF2E2E2E.toInt() else 0xFFE0E0E0.toInt() // 分隔线
-    private val btnColor  = if (isDark) 0xFF2C2C2C.toInt() else 0xFFE8E8E8.toInt() // 按钮底色
-    private val btnText   = mainText                                               // 按钮文字
+    private val bgColor   = if (isDark) 0xFF121212.toInt() else 0xFFFAFAFA.toInt()
+    private val cardColor = if (isDark) 0xFF1E1E1E.toInt() else Color.WHITE
+    private val mainText  = if (isDark) 0xFFEEEEEE.toInt() else 0xFF212121.toInt()
+    private val subText   = if (isDark) 0xFF9E9E9E.toInt() else 0xFF757575.toInt()
+    private val lineColor = if (isDark) 0xFF2E2E2E.toInt() else 0xFFE0E0E0.toInt()
+    private val btnColor  = if (isDark) 0xFF2C2C2C.toInt() else 0xFFE8E8E8.toInt()
     private val green     = 0xFF4CAF50.toInt()
     private val red       = 0xFFE53935.toInt()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        try {
+            setupUi()
+        } catch (e: Throwable) {
+            // 崩溃不退出，把错误直接显示在屏幕上
+            showError(e)
+        }
+    }
 
+    // ---------- 主界面 ----------
+    private fun setupUi() {
         pm = packageManager
         powerMgr = getSystemService(PowerManager::class.java)
 
@@ -60,7 +67,6 @@ class MainActivity : Activity() {
         root.addView(outer)
         setContentView(root)
 
-        // ===== 标题 =====
         outer.addView(TextView(this).apply {
             text = "电池白名单工具"
             textSize = 22f
@@ -68,13 +74,9 @@ class MainActivity : Activity() {
             setPadding(12, 0, 0, 20)
         })
 
-        // ===== 常驻按钮：直接进系统 Doze 白名单 =====
         outer.addView(bigButton("⚙ 打开系统 Doze 白名单界面") { openSystemList("") })
-
-        // ===== 常驻按钮：开本 App 的"后台弹出界面"权限 =====
         outer.addView(bigButton("🔧 授权本工具弹窗权限（弹框被拦时点这个）") { openSelfSettings() })
 
-        // ===== 搜索框 =====
         searchBox = EditText(this).apply {
             hint = "搜索应用名或包名"
             textSize = 15f
@@ -85,30 +87,55 @@ class MainActivity : Activity() {
         }
         outer.addView(searchBox)
 
-        // ===== 表头 =====
         outer.addView(buildHeader())
         outer.addView(divider())
 
-        // ===== 应用列表 =====
         listBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         outer.addView(listBox)
 
         buildList()
     }
 
+    /** 崩溃信息展示页 */
+    private fun showError(e: Throwable) {
+        val root = ScrollView(this).apply { setBackgroundColor(Color.BLACK) }
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(24, 60, 24, 60)
+        }
+        root.addView(box)
+        setContentView(root)
+
+        box.addView(TextView(this).apply {
+            text = "⚠ 启动出错，请把本页截图发给开发者"
+            textSize = 18f
+            setTextColor(Color.RED)
+            setPadding(0, 0, 0, 24)
+        })
+        box.addView(TextView(this).apply {
+            text = "${e.javaClass.name}\n\n${e.message}\n\n" +
+                    e.stackTrace.joinToString("\n") { it.toString() }
+            textSize = 12f
+            setTextColor(0xFFCCCCCC.toInt())
+        })
+    }
+
     override fun onResume() {
         super.onResume()
-        if (::listBox.isInitialized) buildList()   // 从授权框回来后刷新状态点
+        try {
+            if (::listBox.isInitialized) buildList()
+        } catch (e: Throwable) {
+            showError(e)
+        }
     }
 
     // ---------- 界面构建 ----------
 
-    /** 常驻大按钮 */
     private fun bigButton(text: String, onClick: () -> Unit): View {
         return Button(this).apply {
             this.text = text
             textSize = 15f
-            setTextColor(btnText)
+            setTextColor(mainText)
             setTypeface(null, Typeface.BOLD)
             background = GradientDrawable().apply {
                 setColor(btnColor)
@@ -124,7 +151,6 @@ class MainActivity : Activity() {
         }
     }
 
-    /** 表头行 */
     private fun buildHeader(): View {
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         row.addView(cell("应用", weight = 2.4f, bold = true))
@@ -132,7 +158,6 @@ class MainActivity : Activity() {
         return row
     }
 
-    /** 一条应用行 */
     private fun appRow(app: ApplicationInfo): View {
         val label = app.loadLabel(pm).toString()
         val pkg = app.packageName
@@ -161,7 +186,6 @@ class MainActivity : Activity() {
             })
         })
 
-        // 三列状态
         row.addView(stateCol(colNames[0], allowed) { requestAllow(pkg, label) })
         row.addView(stateCol(colNames[1], !allowed) {
             if (!allowed) toast("「$label」已是优化状态")
@@ -172,7 +196,6 @@ class MainActivity : Activity() {
         return row
     }
 
-    /** 状态列：绿点 = 生效，红点 = 未生效 */
     private fun stateCol(name: String, on: Boolean, onClick: () -> Unit): View {
         return LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -195,7 +218,6 @@ class MainActivity : Activity() {
         }
     }
 
-    /** 通用文字格 */
     private fun cell(text: String, weight: Float, bold: Boolean = false, small: Boolean = false): View {
         return TextView(this).apply {
             this.text = text
@@ -243,14 +265,8 @@ class MainActivity : Activity() {
         }
     }
 
-    // ---------- 动作（三层兜底） ----------
+    // ---------- 动作 ----------
 
-    /**
-     * 入白名单：
-     * 1. 已在白名单 → 提示
-     * 2. 先试直接弹系统授权框
-     * 3. 被拦（HyperOS 后台弹出限制）→ 自动跳系统 Doze 列表
-     */
     private fun requestAllow(pkg: String, label: String) {
         if (powerMgr.isIgnoringBatteryOptimizations(pkg)) {
             toast("「$label」已在白名单（无限制）")
@@ -261,14 +277,13 @@ class MainActivity : Activity() {
                 Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
                     .setData(Uri.parse("package:$pkg"))
             )
-            toast("若没有弹出授权框，请点顶部按钮开弹窗权限，或用系统白名单界面")
+            toast("若没有弹出授权框，请点顶部按钮开弹窗权限")
         } catch (e: Exception) {
             toast("授权框被拦截，已转到系统白名单界面")
             openSystemList(label)
         }
     }
 
-    /** 打开系统电池优化列表（Doze 白名单） */
     private fun openSystemList(label: String) {
         try {
             startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
@@ -280,7 +295,6 @@ class MainActivity : Activity() {
         }
     }
 
-    /** 打开本 App 的系统应用详情页，去开"后台弹出界面"权限 */
     private fun openSelfSettings() {
         try {
             startActivity(
