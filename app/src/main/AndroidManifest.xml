@@ -6,7 +6,7 @@
 
     <application
         android:label="电池白名单工具"
-        android:theme="@android:style/Theme.Material.Light">
+        android:theme="@android:style/Theme.DeviceDefault.DayNight">
 
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
