@@ -167,7 +167,7 @@ class MainActivity : Activity() {
         layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, 2
         ).apply { setMargins(0, 8, 0, 8) }
-    })
+    }
 
     // ---------- 列表数据 ----------
 
