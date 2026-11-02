@@ -30,28 +30,36 @@ class MainActivity : Activity() {
 
     private val colNames = arrayOf("允许后台运行", "优化", "无限制")
 
-    // ===== 深浅色自适应统一配色 =====
-    private val isDark: Boolean by lazy {
-        (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
-                Configuration.UI_MODE_NIGHT_YES
-    }
-    private val bgColor   = if (isDark) 0xFF121212.toInt() else 0xFFFAFAFA.toInt()
-    private val cardColor = if (isDark) 0xFF1E1E1E.toInt() else Color.WHITE
-    private val mainText  = if (isDark) 0xFFEEEEEE.toInt() else 0xFF212121.toInt()
-    private val subText   = if (isDark) 0xFF9E9E9E.toInt() else 0xFF757575.toInt()
-    private val lineColor = if (isDark) 0xFF2E2E2E.toInt() else 0xFFE0E0E0.toInt()
-    private val btnColor  = if (isDark) 0xFF2C2C2C.toInt() else 0xFFE8E8E8.toInt()
-    private val green     = 0xFF4CAF50.toInt()
-    private val red       = 0xFFE53935.toInt()
+    // 配色变量：不再在类初始化时计算，全部挪进 setupUi（可被 try 捕获）
+    private var bgColor = Color.WHITE
+    private var cardColor = Color.WHITE
+    private var mainText = Color.BLACK
+    private var subText = 0xFF757575.toInt()
+    private var lineColor = 0xFFE0E0E0.toInt()
+    private var btnColor = 0xFFE8E8E8.toInt()
+    private val green = 0xFF4CAF50.toInt()
+    private val red = 0xFFE53935.toInt()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         try {
+            initColors()   // 深浅色配色（现在在 try 内，出错可捕获）
             setupUi()
         } catch (e: Throwable) {
-            // 崩溃不退出，把错误直接显示在屏幕上
-            showError(e)
+            try { showError(e) } catch (e2: Throwable) { /* 双保险 */ }
         }
+    }
+
+    /** 深浅色自适应配色 */
+    private fun initColors() {
+        val dark = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+                Configuration.UI_MODE_NIGHT_YES
+        bgColor   = if (dark) 0xFF121212.toInt() else 0xFFFAFAFA.toInt()
+        cardColor = if (dark) 0xFF1E1E1E.toInt() else Color.WHITE
+        mainText  = if (dark) 0xFFEEEEEE.toInt() else 0xFF212121.toInt()
+        subText   = if (dark) 0xFF9E9E9E.toInt() else 0xFF757575.toInt()
+        lineColor = if (dark) 0xFF2E2E2E.toInt() else 0xFFE0E0E0.toInt()
+        btnColor  = if (dark) 0xFF2C2C2C.toInt() else 0xFFE8E8E8.toInt()
     }
 
     // ---------- 主界面 ----------
@@ -125,7 +133,7 @@ class MainActivity : Activity() {
         try {
             if (::listBox.isInitialized) buildList()
         } catch (e: Throwable) {
-            showError(e)
+            try { showError(e) } catch (e2: Throwable) { /* 双保险 */ }
         }
     }
 
