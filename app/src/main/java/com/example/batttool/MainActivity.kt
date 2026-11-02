@@ -19,6 +19,7 @@ import android.view.Gravity
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
+import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -177,7 +178,6 @@ class MainActivity : Activity() {
 
     /** 按当前排序状态刷新胶囊颜色 */
     private fun refreshCapsules() {
-        // 遍历找胶囊（保存在 listBox 之前，需从 content 里找）
         val root = findViewById<View>(android.R.id.content)
         forEachDeep(root) { v ->
             if (v is TextView && v.tag is SortKey) {
@@ -198,16 +198,14 @@ class MainActivity : Activity() {
 
     private fun forEachDeep(v: View, action: (View) -> Unit) {
         action(v)
-        if (v is ViewGroup2) for (i in 0 until v.childCount) forEachDeep(v.getChildAt(i), action)
+        if (v is ViewGroup) for (i in 0 until v.childCount) forEachDeep(v.getChildAt(i), action)
     }
-    private typealias ViewGroup2 = android.view.ViewGroup
 
     // ---------- 界面构建 ----------
 
-    private fun appRow(app: ApplicationInfo): View {
+    private fun appRow(app: ApplicationInfo, allowed: Boolean): View {
         val label = app.loadLabel(pm).toString()
         val pkg = app.packageName
-        val allowed = powerMgr.isIgnoringBatteryOptimizations(pkg)
 
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -286,6 +284,7 @@ class MainActivity : Activity() {
                 2 -> apps.sortedByDescending { it.second }   // 优化在后（红）
                 else -> apps
             }
+            null -> apps
         }
 
         if (apps.isEmpty()) {
@@ -297,36 +296,10 @@ class MainActivity : Activity() {
         }
 
         apps.forEach { (app, allowed) ->
-            listBox.addView(appRowWithState(app, allowed))
+            listBox.addView(appRow(app, allowed))
             listBox.addView(divider())
         }
         refreshCapsules()
-    }
-
-    private fun appRowWithState(app: ApplicationInfo, allowed: Boolean): View {
-        val label = app.loadLabel(pm).toString()
-        val pkg = app.packageName
-        val row = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            setPadding(12, 28, 12, 28)
-            gravity = Gravity.CENTER_VERTICAL
-        }
-        row.addView(LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 2.2f)
-            addView(TextView(this@MainActivity).apply {
-                text = label; textSize = 16f; setTextColor(mainText); maxLines = 1
-            })
-            addView(TextView(this@MainActivity).apply {
-                text = pkg; textSize = 11f; setTextColor(subText); maxLines = 1
-            })
-        })
-        row.addView(stateCol("允许后台", allowed) { requestAllow(pkg, label) })
-        row.addView(stateCol("优化", !allowed) {
-            if (!allowed) toast("「$label」已是优化状态") else openSystemList(label)
-        })
-        row.addView(stateCol("无限制", allowed) { requestAllow(pkg, label) })
-        return row
     }
 
     // ---------- 崩溃信息页 ----------
