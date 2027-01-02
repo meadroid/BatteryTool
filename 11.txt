@@ -258,7 +258,6 @@
 *.vrms-cdntc2.sf-express.com
 *.marketing-cdn.liulv.net
 *.quantify.liulv.net
-*.logtc.sf-express.com
 
 # ===== IP 归属地查询 =====
 *.api.ip.sb
