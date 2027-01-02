@@ -1,259 +1,265 @@
+# =====================================================
+# 个人广告/追踪拦截规则（hosts 格式）
+# 共 221 条 | 适用于 AdAway / AdGuard Home 等
+# 格式：0.0.0.0 域名
+# =====================================================
+
 # ===== Google 广告/统计 =====
-doubleclick.net
-googlesyndication.com
-googleadservices.com
-google-analytics.com
-googletagmanager.com
-admob.com
-adsense.google.com
-stun.l.google.com
-firebaseinstallations.googleapis.com
-content-autofill.googleapis.com
-app-measurement.com
-settings.crashlytics.com
+0.0.0.0 doubleclick.net
+0.0.0.0 googlesyndication.com
+0.0.0.0 googleadservices.com
+0.0.0.0 google-analytics.com
+0.0.0.0 googletagmanager.com
+0.0.0.0 admob.com
+0.0.0.0 adsense.google.com
+0.0.0.0 stun.l.google.com
+0.0.0.0 firebaseinstallations.googleapis.com
+0.0.0.0 content-autofill.googleapis.com
+0.0.0.0 app-measurement.com
+0.0.0.0 settings.crashlytics.com
 
 # ===== 海外统计/归因 SDK =====
-api.amplitude.com
-adjust.com
-singular.net
-kochava.com
-clevertap-prod.com
-graph.facebook.com
-ads.yahoo.com
-applovin.com
-appsflyer.com
-unityads.unity3d.com
-inmobi.com
-chartboost.com
-vungle.com
-mopub.com
-ironsrc.com
-tapjoy.com
-adcolony.com
-flurry.com
+0.0.0.0 api.amplitude.com
+0.0.0.0 adjust.com
+0.0.0.0 singular.net
+0.0.0.0 kochava.com
+0.0.0.0 clevertap-prod.com
+0.0.0.0 graph.facebook.com
+0.0.0.0 ads.yahoo.com
+0.0.0.0 applovin.com
+0.0.0.0 appsflyer.com
+0.0.0.0 unityads.unity3d.com
+0.0.0.0 inmobi.com
+0.0.0.0 chartboost.com
+0.0.0.0 vungle.com
+0.0.0.0 mopub.com
+0.0.0.0 ironsrc.com
+0.0.0.0 tapjoy.com
+0.0.0.0 adcolony.com
+0.0.0.0 flurry.com
 
 # ===== 国内广告平台 =====
-sigmob.cn
-sigmob.com
-halomobi.com
-zhangyuyidong.com
-cupid.iqiyi.com
-tanx.com
-alimama.com
-mediav.com
-miaozhen.com
-ipinyou.com
-admaster.com.cn
-adview.cn
-buzzclick.com
-mintegral.com
-fancyapi.com
-fancydsp.com
-beizi.biz
-1rtb.net
+0.0.0.0 sigmob.cn
+0.0.0.0 sigmob.com
+0.0.0.0 halomobi.com
+0.0.0.0 zhangyuyidong.com
+0.0.0.0 cupid.iqiyi.com
+0.0.0.0 tanx.com
+0.0.0.0 alimama.com
+0.0.0.0 mediav.com
+0.0.0.0 miaozhen.com
+0.0.0.0 ipinyou.com
+0.0.0.0 admaster.com.cn
+0.0.0.0 adview.cn
+0.0.0.0 buzzclick.com
+0.0.0.0 mintegral.com
+0.0.0.0 fancyapi.com
+0.0.0.0 fancydsp.com
+0.0.0.0 beizi.biz
+0.0.0.0 1rtb.net
 
 # ===== 统计/追踪 =====
-talkingdata.com
-thinkingdata.cn
-reeyun.com
-trackingio.com
-mob.com
-agora.io
-sensor-data.cn
-byteoversea.com
-easytomessage.com
+0.0.0.0 talkingdata.com
+0.0.0.0 thinkingdata.cn
+0.0.0.0 reeyun.com
+0.0.0.0 trackingio.com
+0.0.0.0 mob.com
+0.0.0.0 agora.io
+0.0.0.0 sensor-data.cn
+0.0.0.0 byteoversea.com
+0.0.0.0 easytomessage.com
 
 # ===== 视频/亚马逊（按需保留）=====
-mxplayer.in
-mxplay.com
-amazon.com
-amazon.in
-amazonvideo.com
-a2z.com
-media-amazon.com
-zenmxapps.com
+0.0.0.0 mxplayer.in
+0.0.0.0 mxplay.com
+0.0.0.0 amazon.com
+0.0.0.0 amazon.in
+0.0.0.0 amazonvideo.com
+0.0.0.0 a2z.com
+0.0.0.0 media-amazon.com
+0.0.0.0 zenmxapps.com
 
 # ===== 其他 =====
-mozilla1.com
-yksdks.com
-mobsurl.com
-orzonera.yingt.fun
+0.0.0.0 mozilla1.com
+0.0.0.0 yksdks.com
+0.0.0.0 mobsurl.com
+0.0.0.0 orzonera.yingt.fun
 
 # ===== 字节跳动/穿山甲 =====
-pangolin-sdk-toutiao.com
-pglstatp-toutiao.com
-pstatp.com
-isnssdk.com
-csjad.com
-ampgo.com
-log.snssdk.com
-mon.snssdk.com
-verify.snssdk.com
-abtest-ch.snssdk.com
-toblog.ctobsnssdk.com
-log.zijieapi.com
-tnc0-aliec2.zijieapi.com
-tnc.rangers-vv-agp.com
-tnc.rangers-vv-gps.com
-bytescm.com
-tobidad.cn
+0.0.0.0 pangolin-sdk-toutiao.com
+0.0.0.0 pglstatp-toutiao.com
+0.0.0.0 pstatp.com
+0.0.0.0 isnssdk.com
+0.0.0.0 csjad.com
+0.0.0.0 ampgo.com
+0.0.0.0 log.snssdk.com
+0.0.0.0 mon.snssdk.com
+0.0.0.0 verify.snssdk.com
+0.0.0.0 abtest-ch.snssdk.com
+0.0.0.0 toblog.ctobsnssdk.com
+0.0.0.0 log.zijieapi.com
+0.0.0.0 tnc0-aliec2.zijieapi.com
+0.0.0.0 tnc.rangers-vv-agp.com
+0.0.0.0 tnc.rangers-vv-gps.com
+0.0.0.0 bytescm.com
+0.0.0.0 tobidad.cn
 
 # ===== 腾讯广点通/腾讯系 =====
-gdt.qq.com
-mva.qq.com
-sdk.e.qq.com
-news.ssp.qq.com
-mdt.qq.com
-gdtimg.com
-ugdtimg.com
-android.bugly.qq.com
-log.tbs.qq.com
-dl.softmgr.qq.com
-dldir1.qq.com
-dldir1v6.qq.com
-dl.wechat.com
-my-imcloud.com
-qq.com.e.o2obridge.cn
-apd-pcdn.teg.tencent-cloud.net
+0.0.0.0 gdt.qq.com
+0.0.0.0 mva.qq.com
+0.0.0.0 sdk.e.qq.com
+0.0.0.0 news.ssp.qq.com
+0.0.0.0 mdt.qq.com
+0.0.0.0 gdtimg.com
+0.0.0.0 ugdtimg.com
+0.0.0.0 android.bugly.qq.com
+0.0.0.0 log.tbs.qq.com
+0.0.0.0 dl.softmgr.qq.com
+0.0.0.0 dldir1.qq.com
+0.0.0.0 dldir1v6.qq.com
+0.0.0.0 dl.wechat.com
+0.0.0.0 my-imcloud.com
+0.0.0.0 qq.com.e.o2obridge.cn
+0.0.0.0 apd-pcdn.teg.tencent-cloud.net
 
 # ===== 百度广告/统计 =====
-hm.baidu.com
-pos.baidu.com
-adm.baidu.com
-eclick.baidu.com
-cpro.baidu.com
-hmma.baidu.com
-ma.baidu.com
-mobstat.baidu.com
-afdconf.baidu.com
-bz-ipdx.baidu.com
-tcbox.baidu.com
-als.baidu.com
-afd.baidu.com
-liantian.baidu.com
-mobads.baidu.com
+0.0.0.0 hm.baidu.com
+0.0.0.0 pos.baidu.com
+0.0.0.0 adm.baidu.com
+0.0.0.0 eclick.baidu.com
+0.0.0.0 cpro.baidu.com
+0.0.0.0 hmma.baidu.com
+0.0.0.0 ma.baidu.com
+0.0.0.0 mobstat.baidu.com
+0.0.0.0 afdconf.baidu.com
+0.0.0.0 bz-ipdx.baidu.com
+0.0.0.0 tcbox.baidu.com
+0.0.0.0 als.baidu.com
+0.0.0.0 afd.baidu.com
+0.0.0.0 liantian.baidu.com
+0.0.0.0 mobads.baidu.com
 
 # ===== 小米 =====
-metok.sys.miui.com
-adv.sec.miui.com
-mistat.intl.xiaomi.com
-tracking.miui.com
-tracking.intl.miui.com
-ad.xiaomi.com
-ad1.xiaomi.com
-api.ad.xiaomi.com
-ppx.xiaomi.com
-ppt.xiaomi.com
-mellot.xiaomi.com
-algo.xiaomi.com
-wtradv.market.xiaomi.com
-ccc.sys.miui.com
-security.browser.miui.com
-feedback.miui.com
-cdn.exp.xiaomi.com
-data.game.xiaomi.com
-fraud-detection.engine.miui.com
-api.tw06.xlmc.sec.miui.com
-update.miui.com
+0.0.0.0 metok.sys.miui.com
+0.0.0.0 adv.sec.miui.com
+0.0.0.0 mistat.intl.xiaomi.com
+0.0.0.0 tracking.miui.com
+0.0.0.0 tracking.intl.miui.com
+0.0.0.0 ad.xiaomi.com
+0.0.0.0 ad1.xiaomi.com
+0.0.0.0 api.ad.xiaomi.com
+0.0.0.0 ppx.xiaomi.com
+0.0.0.0 ppt.xiaomi.com
+0.0.0.0 mellot.xiaomi.com
+0.0.0.0 algo.xiaomi.com
+0.0.0.0 wtradv.market.xiaomi.com
+0.0.0.0 ccc.sys.miui.com
+0.0.0.0 security.browser.miui.com
+0.0.0.0 feedback.miui.com
+0.0.0.0 cdn.exp.xiaomi.com
+0.0.0.0 data.game.xiaomi.com
+0.0.0.0 fraud-detection.engine.miui.com
+0.0.0.0 api.tw06.xlmc.sec.miui.com
+0.0.0.0 update.miui.com
 
 # ===== OPPO / vivo / 华为 =====
-ads.market.oppomobile.com
-adsfs.oppomobile.com
-col.oppo.com
-ads-market.vivo.com.cn
-uvp.vivo.com.cn
-hicloud.com
-dbankcloud.com
+0.0.0.0 ads.market.oppomobile.com
+0.0.0.0 adsfs.oppomobile.com
+0.0.0.0 col.oppo.com
+0.0.0.0 ads-market.vivo.com.cn
+0.0.0.0 uvp.vivo.com.cn
+0.0.0.0 hicloud.com
+0.0.0.0 dbankcloud.com
 
 # ===== 其他统计 SDK =====
-sensorsdata.cn
-growingio.com
-arms-retcode.aliyuncs.com
-retcode.aliyun.com
-jaq.aliyun.com
-adash.man.aliyuncs.com
-emas.jd.com
-apm.volccdn.com
-volces.com
-volceapplog.com
-monitor.music.126.net
-statistic.live.126.net
-dun.163.com
-gorgon.youdao.com
+0.0.0.0 sensorsdata.cn
+0.0.0.0 growingio.com
+0.0.0.0 arms-retcode.aliyuncs.com
+0.0.0.0 retcode.aliyun.com
+0.0.0.0 jaq.aliyun.com
+0.0.0.0 adash.man.aliyuncs.com
+0.0.0.0 emas.jd.com
+0.0.0.0 apm.volccdn.com
+0.0.0.0 volces.com
+0.0.0.0 volceapplog.com
+0.0.0.0 monitor.music.126.net
+0.0.0.0 statistic.live.126.net
+0.0.0.0 dun.163.com
+0.0.0.0 gorgon.youdao.com
 
 # ===== 推送服务（拦截后部分 App 通知会延迟）=====
-jpush.cn
-jiguang.cn
-jpush.io
-getui.com
-gtpush.com
+0.0.0.0 jpush.cn
+0.0.0.0 sdk-jmlink.jpush.cn
+0.0.0.0 jiguang.cn
+0.0.0.0 jpush.io
+0.0.0.0 getui.com
+0.0.0.0 gtpush.com
 
 # ===== 地图/出行/其他 =====
-qsx.amap.com
-dualstack-logs.amap.com
-marketingapi.hellobike.com
-kingdata.ksyun.com
-hub.mt.cc
-yy.com
-wcp.taobao.com
-qh-material.taobao.com
-pp.myapp.com
-pkoplink.com
-sm.cn
+0.0.0.0 qsx.amap.com
+0.0.0.0 dualstack-logs.amap.com
+0.0.0.0 marketingapi.hellobike.com
+0.0.0.0 kingdata.ksyun.com
+0.0.0.0 hub.mt.cc
+0.0.0.0 yy.com
+0.0.0.0 wcp.taobao.com
+0.0.0.0 qh-material.taobao.com
+0.0.0.0 pp.myapp.com
+0.0.0.0 pkoplink.com
+0.0.0.0 sm.cn
 
 # ===== 搜狗输入法 =====
-pinyin.sogou.com
-ie.sogou.com
-pb.sogou.com
-v2.get.sogou.com
-gateway.sogou.com
-worldwide.sogou.com
-ws-keyboard.shouji.sogou.com
+0.0.0.0 pinyin.sogou.com
+0.0.0.0 ie.sogou.com
+0.0.0.0 pb.sogou.com
+0.0.0.0 v2.get.sogou.com
+0.0.0.0 gateway.sogou.com
+0.0.0.0 worldwide.sogou.com
+0.0.0.0 ws-keyboard.shouji.sogou.com
 
 # ===== 杂项 =====
-wanshe.kingsoft-office-service.com
-mlog.zhuanzhuan.com
-etl-xlmc-ssl.sandai.net
-flowcontroll.dcdn.sandai.net
-ailingmao.com
-malink.cn
-wlanbanlv.com
-flysleep.cn
-kenaqz.com
-readnos.com
-gxnnxsqy.top
-njlisi.top
-dutils.com
-hiaiabc.com
-sdkdw.com
-ydycdn.com
-196104.xyz
-gshdw.cyou
-zztfly.com
+0.0.0.0 wanshe.kingsoft-office-service.com
+0.0.0.0 mlog.zhuanzhuan.com
+0.0.0.0 etl-xlmc-ssl.sandai.net
+0.0.0.0 flowcontroll.dcdn.sandai.net
+0.0.0.0 ailingmao.com
+0.0.0.0 malink.cn
+0.0.0.0 wlanbanlv.com
+0.0.0.0 flysleep.cn
+0.0.0.0 kenaqz.com
+0.0.0.0 readnos.com
+0.0.0.0 gxnnxsqy.top
+0.0.0.0 njlisi.top
+0.0.0.0 dutils.com
+0.0.0.0 hiaiabc.com
+0.0.0.0 sdkdw.com
+0.0.0.0 ydycdn.com
+0.0.0.0 196104.xyz
+0.0.0.0 gshdw.cyou
+0.0.0.0 zztfly.com
 
 # ===== 有赞 =====
-youzan.com
-youzanyun.com
-yzcdn.cn
+0.0.0.0 youzan.com
+0.0.0.0 youzanyun.com
+0.0.0.0 yzcdn.cn
 
 # ===== 顺丰/物流 =====
-marketing-tostc.sf-express.com
-vrms-cdntc.sf-express.com
-vrms-cdntc2.sf-express.com
-marketing-cdn.liulv.net
-quantify.liulv.net
-logtc.sf-express.com
+0.0.0.0 marketing-tostc.sf-express.com
+0.0.0.0 vrms-cdntc.sf-express.com
+0.0.0.0 vrms-cdntc2.sf-express.com
+0.0.0.0 marketing-cdn.liulv.net
+0.0.0.0 quantify.liulv.net
+0.0.0.0 logtc.sf-express.com
 
 # ===== IP 归属地查询 =====
-api.ip.sb
-api.ipdatacloud.com
+0.0.0.0 api.ip.sb
+0.0.0.0 api.ipdatacloud.com
 
 # ===== 友盟（U-Push 推送也走这些域名，拦截后部分通知会延迟）=====
-umeng.com
-umeng.cn
-umengcloud.com
-ulogs.umeng.com
-ulogs.umengcloud.com
-alog.umengcloud.com
-errlog.umeng.com
-errnewlog.umeng.com
+0.0.0.0 umeng.com
+0.0.0.0 umengcloud.com
+0.0.0.0 ulogs.umeng.com
+0.0.0.0 ulogs.umengcloud.com
+0.0.0.0 alog.umengcloud.com
+0.0.0.0 errlog.umeng.com
+0.0.0.0 errnewlog.umeng.com
