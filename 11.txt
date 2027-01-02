@@ -1,279 +1,278 @@
-! =====================================================
-! 个人广告/追踪拦截规则（AdGuard 格式）
-! 共 232 条 | 适用于 AdAway VPN 模式 / AdGuard
-! 格式：||域名^ （拦截根域名及全部子域名）
-! 白名单语法：@@||域名^
-! =====================================================
+# =====================================================
+# 清流 · 个人广告/追踪拦截规则（personalDNSfilter 通配格式）
+# 共 229 条 | 格式：*.域名 = 根域名+全部子域名
+# 白名单：additionalHosts.txt 里写 !域名
+# =====================================================
 
-! ===== Google 广告/统计 =====
-||doubleclick.net^
-||googlesyndication.com^
-||googleadservices.com^
-||google-analytics.com^
-||googletagmanager.com^
-||admob.com^
-||adsense.google.com^
-||stun.l.google.com^
-||firebaseinstallations.googleapis.com^
-||content-autofill.googleapis.com^
-||app-measurement.com^
-||settings.crashlytics.com^
+# ===== Google 广告/统计 =====
+*.doubleclick.net
+*.googlesyndication.com
+*.googleadservices.com
+*.google-analytics.com
+*.googletagmanager.com
+*.admob.com
+*.adsense.google.com
+*.stun.l.google.com
+*.firebaseinstallations.googleapis.com
+*.content-autofill.googleapis.com
+*.app-measurement.com
+*.settings.crashlytics.com
 
-! ===== 海外统计/归因 SDK =====
-||api.amplitude.com^
-||adjust.com^
-||singular.net^
-||kochava.com^
-||clevertap-prod.com^
-||graph.facebook.com^
-||ads.yahoo.com^
-||applovin.com^
-||appsflyer.com^
-||unityads.unity3d.com^
-||inmobi.com^
-||chartboost.com^
-||vungle.com^
-||mopub.com^
-||ironsrc.com^
-||tapjoy.com^
-||adcolony.com^
-||flurry.com^
+# ===== 海外统计/归因 SDK =====
+*.api.amplitude.com
+*.adjust.com
+*.singular.net
+*.kochava.com
+*.clevertap-prod.com
+*.graph.facebook.com
+*.ads.yahoo.com
+*.applovin.com
+*.appsflyer.com
+*.unityads.unity3d.com
+*.inmobi.com
+*.chartboost.com
+*.vungle.com
+*.mopub.com
+*.ironsrc.com
+*.tapjoy.com
+*.adcolony.com
+*.flurry.com
 
-! ===== 国内广告平台 =====
-||sigmob.cn^
-||sigmob.com^
-||halomobi.com^
-||zhangyuyidong.com^
-||cupid.iqiyi.com^
-||tanx.com^
-||alimama.com^
-||mediav.com^
-||miaozhen.com^
-||ipinyou.com^
-||admaster.com.cn^
-||adview.cn^
-||buzzclick.com^
-||mintegral.com^
-||fancyapi.com^
-||fancydsp.com^
-||beizi.biz^
-||1rtb.net^
+# ===== 国内广告平台 =====
+*.sigmob.cn
+*.sigmob.com
+*.halomobi.com
+*.zhangyuyidong.com
+*.cupid.iqiyi.com
+*.tanx.com
+*.alimama.com
+*.mediav.com
+*.miaozhen.com
+*.ipinyou.com
+*.admaster.com.cn
+*.adview.cn
+*.buzzclick.com
+*.mintegral.com
+*.fancyapi.com
+*.fancydsp.com
+*.beizi.biz
+*.1rtb.net
 
-! ===== Sigmob/ToBid 开屏广告子域名 =====
-||sdk.sigmob.cn^
-||api.sigmob.cn^
-||dsp.sigmob.cn^
-||t.sigmob.cn^
-||track.sigmob.cn^
-||static.sigmob.cn^
-||cdn.sigmob.cn^
-||api.halomobi.com^
-||sdk.halomobi.com^
-||static.halomobi.com^
-||cdn.halomobi.com^
+# ===== 字节跳动/穿山甲 =====
+*.pangolin-sdk-toutiao.com
+*.pglstatp-toutiao.com
+*.pstatp.com
+*.pangle.cn
+*.isnssdk.com
+*.csjad.com
+*.ampgo.com
+*.log.snssdk.com
+*.mon.snssdk.com
+*.verify.snssdk.com
+*.abtest-ch.snssdk.com
+*.toblog.ctobsnssdk.com
+*.applog.snssdk.com
+*.applog.zijieapi.com
+*.log.zijieapi.com
+*.tnc0-aliec2.zijieapi.com
+*.tnc.rangers-vv-agp.com
+*.tnc.rangers-vv-gps.com
+*.bytescm.com
+*.tobidad.cn
+*.douyincdn.com
+*.douyinliving.com
+*.ihuoshanlive.com
+*.wxlivecdn.com
 
-! ===== 统计/追踪 =====
-||talkingdata.com^
-||thinkingdata.cn^
-||reeyun.com^
-||trackingio.com^
-||mob.com^
-||agora.io^
-||sensor-data.cn^
-||byteoversea.com^
-||easytomessage.com^
+# ===== 统计/追踪 =====
+*.talkingdata.com
+*.thinkingdata.cn
+*.reeyun.com
+*.trackingio.com
+*.mob.com
+*.agora.io
+*.sensor-data.cn
+*.byteoversea.com
+*.easytomessage.com
 
-! ===== 视频/亚马逊（按需保留）=====
-||mxplayer.in^
-||mxplay.com^
-||amazon.com^
-||amazon.in^
-||amazonvideo.com^
-||a2z.com^
-||media-amazon.com^
-||zenmxapps.com^
+# ===== 视频/亚马逊（按需保留）=====
+*.mxplayer.in
+*.mxplay.com
+*.amazon.com
+*.amazon.in
+*.amazonvideo.com
+*.a2z.com
+*.media-amazon.com
+*.zenmxapps.com
 
-! ===== 其他 =====
-||mozilla1.com^
-||yksdks.com^
-||mobsurl.com^
-||orzonera.yingt.fun^
+# ===== 其他 =====
+*.mozilla1.com
+*.yksdks.com
+*.mobsurl.com
+*.orzonera.yingt.fun
 
-! ===== 字节跳动/穿山甲 =====
-||pangolin-sdk-toutiao.com^
-||pglstatp-toutiao.com^
-||pstatp.com^
-||isnssdk.com^
-||csjad.com^
-||ampgo.com^
-||log.snssdk.com^
-||mon.snssdk.com^
-||verify.snssdk.com^
-||abtest-ch.snssdk.com^
-||toblog.ctobsnssdk.com^
-||log.zijieapi.com^
-||tnc0-aliec2.zijieapi.com^
-||tnc.rangers-vv-agp.com^
-||tnc.rangers-vv-gps.com^
-||bytescm.com^
-||tobidad.cn^
+# ===== 腾讯广点通/腾讯系 =====
+*.gdt.qq.com
+*.mva.qq.com
+*.sdk.e.qq.com
+*.news.ssp.qq.com
+*.mdt.qq.com
+*.gdtimg.com
+*.ugdtimg.com
+*.android.bugly.qq.com
+*.log.tbs.qq.com
+*.dl.softmgr.qq.com
+*.dldir1.qq.com
+*.dldir1v6.qq.com
+*.dl.wechat.com
+*.my-imcloud.com
+*.qq.com.e.o2obridge.cn
+*.apd-pcdn.teg.tencent-cloud.net
 
-! ===== 腾讯广点通/腾讯系 =====
-||gdt.qq.com^
-||mva.qq.com^
-||sdk.e.qq.com^
-||news.ssp.qq.com^
-||mdt.qq.com^
-||gdtimg.com^
-||ugdtimg.com^
-||android.bugly.qq.com^
-||log.tbs.qq.com^
-||dl.softmgr.qq.com^
-||dldir1.qq.com^
-||dldir1v6.qq.com^
-||dl.wechat.com^
-||my-imcloud.com^
-||qq.com.e.o2obridge.cn^
-||apd-pcdn.teg.tencent-cloud.net^
+# ===== 百度广告/统计 =====
+*.hm.baidu.com
+*.pos.baidu.com
+*.adm.baidu.com
+*.eclick.baidu.com
+*.cpro.baidu.com
+*.hmma.baidu.com
+*.ma.baidu.com
+*.mobstat.baidu.com
+*.afdconf.baidu.com
+*.bz-ipdx.baidu.com
+*.tcbox.baidu.com
+*.als.baidu.com
+*.afd.baidu.com
+*.liantian.baidu.com
+*.mobads.baidu.com
 
-! ===== 百度广告/统计 =====
-||hm.baidu.com^
-||pos.baidu.com^
-||adm.baidu.com^
-||eclick.baidu.com^
-||cpro.baidu.com^
-||hmma.baidu.com^
-||ma.baidu.com^
-||mobstat.baidu.com^
-||afdconf.baidu.com^
-||bz-ipdx.baidu.com^
-||tcbox.baidu.com^
-||als.baidu.com^
-||afd.baidu.com^
-||liantian.baidu.com^
-||mobads.baidu.com^
+# ===== 小米 =====
+*.metok.sys.miui.com
+*.adv.sec.miui.com
+*.mistat.intl.xiaomi.com
+*.mistat.xiaomi.com
+*.tracking.miui.com
+*.tracking.intl.miui.com
+*.ad.xiaomi.com
+*.ad1.xiaomi.com
+*.api.ad.xiaomi.com
+*.ppx.xiaomi.com
+*.ppt.xiaomi.com
+*.mellot.xiaomi.com
+*.algo.xiaomi.com
+*.wtradv.market.xiaomi.com
+*.ccc.sys.miui.com
+*.security.browser.miui.com
+*.feedback.miui.com
+*.cdn.exp.xiaomi.com
+*.data.game.xiaomi.com
+*.fraud-detection.engine.miui.com
+*.api.tw06.xlmc.sec.miui.com
+*.update.miui.com
 
-! ===== 小米 =====
-||metok.sys.miui.com^
-||adv.sec.miui.com^
-||mistat.intl.xiaomi.com^
-||tracking.miui.com^
-||tracking.intl.miui.com^
-||ad.xiaomi.com^
-||ad1.xiaomi.com^
-||api.ad.xiaomi.com^
-||ppx.xiaomi.com^
-||ppt.xiaomi.com^
-||mellot.xiaomi.com^
-||algo.xiaomi.com^
-||wtradv.market.xiaomi.com^
-||ccc.sys.miui.com^
-||security.browser.miui.com^
-||feedback.miui.com^
-||cdn.exp.xiaomi.com^
-||data.game.xiaomi.com^
-||fraud-detection.engine.miui.com^
-||api.tw06.xlmc.sec.miui.com^
-||update.miui.com^
+# ===== OPPO / vivo / 华为 =====
+*.ads.market.oppomobile.com
+*.adsfs.oppomobile.com
+*.col.oppo.com
+*.ads-market.vivo.com.cn
+*.uvp.vivo.com.cn
+*.hicloud.com
+*.dbankcloud.com
 
-! ===== OPPO / vivo / 华为 =====
-||ads.market.oppomobile.com^
-||adsfs.oppomobile.com^
-||col.oppo.com^
-||ads-market.vivo.com.cn^
-||uvp.vivo.com.cn^
-||hicloud.com^
-||dbankcloud.com^
+# ===== 其他统计 SDK =====
+*.sensorsdata.cn
+*.growingio.com
+*.arms-retcode.aliyuncs.com
+*.retcode.aliyun.com
+*.jaq.aliyun.com
+*.adash.man.aliyuncs.com
+*.emas.jd.com
+*.apm.volccdn.com
+*.volces.com
+*.volceapplog.com
+*.monitor.music.126.net
+*.statistic.live.126.net
+*.127.net
+*.dun.163.com
+*.gorgon.youdao.com
 
-! ===== 其他统计 SDK =====
-||sensorsdata.cn^
-||growingio.com^
-||arms-retcode.aliyuncs.com^
-||retcode.aliyun.com^
-||jaq.aliyun.com^
-||adash.man.aliyuncs.com^
-||emas.jd.com^
-||apm.volccdn.com^
-||volces.com^
-||volceapplog.com^
-||monitor.music.126.net^
-||statistic.live.126.net^
-||dun.163.com^
-||gorgon.youdao.com^
+# ===== 推送服务（拦截后部分 App 通知会延迟）=====
+*.jpush.cn
+*.sdk-jmlink.jpush.cn
+*.jiguang.cn
+*.jpush.io
+*.getui.com
+*.gtpush.com
 
-! ===== 推送服务（拦截后部分 App 通知会延迟）=====
-||jpush.cn^
-||sdk-jmlink.jpush.cn^
-||jiguang.cn^
-||jpush.io^
-||getui.com^
-||gtpush.com^
+# ===== 地图/出行/其他 =====
+*.qsx.amap.com
+*.dualstack-logs.amap.com
+*.marketingapi.hellobike.com
+*.kingdata.ksyun.com
+*.hub.mt.cc
+*.yy.com
+*.wcp.taobao.com
+*.qh-material.taobao.com
+*.pp.myapp.com
+*.pkoplink.com
+*.sm.cn
 
-! ===== 地图/出行/其他 =====
-||qsx.amap.com^
-||dualstack-logs.amap.com^
-||marketingapi.hellobike.com^
-||kingdata.ksyun.com^
-||hub.mt.cc^
-||yy.com^
-||wcp.taobao.com^
-||qh-material.taobao.com^
-||pp.myapp.com^
-||pkoplink.com^
-||sm.cn^
+# ===== 搜狗输入法 =====
+*.pinyin.sogou.com
+*.ie.sogou.com
+*.pb.sogou.com
+*.v2.get.sogou.com
+*.gateway.sogou.com
+*.worldwide.sogou.com
+*.ws-keyboard.shouji.sogou.com
 
-! ===== 搜狗输入法 =====
-||pinyin.sogou.com^
-||ie.sogou.com^
-||pb.sogou.com^
-||v2.get.sogou.com^
-||gateway.sogou.com^
-||worldwide.sogou.com^
-||ws-keyboard.shouji.sogou.com^
+# ===== 杂项 =====
+*.wanshe.kingsoft-office-service.com
+*.mlog.zhuanzhuan.com
+*.etl-xlmc-ssl.sandai.net
+*.flowcontroll.dcdn.sandai.net
+*.ailingmao.com
+*.malink.cn
+*.wlanbanlv.com
+*.flysleep.cn
+*.kenaqz.com
+*.readnos.com
+*.gxnnxsqy.top
+*.njlisi.top
+*.dutils.com
+*.hiaiabc.com
+*.sdkdw.com
+*.ydycdn.com
+*.196104.xyz
+*.gshdw.cyou
+*.zztfly.com
 
-! ===== 杂项 =====
-||wanshe.kingsoft-office-service.com^
-||mlog.zhuanzhuan.com^
-||etl-xlmc-ssl.sandai.net^
-||flowcontroll.dcdn.sandai.net^
-||ailingmao.com^
-||malink.cn^
-||wlanbanlv.com^
-||flysleep.cn^
-||kenaqz.com^
-||readnos.com^
-||gxnnxsqy.top^
-||njlisi.top^
-||dutils.com^
-||hiaiabc.com^
-||sdkdw.com^
-||ydycdn.com^
-||196104.xyz^
-||gshdw.cyou^
-||zztfly.com^
+# ===== 有赞 =====
+*.youzan.com
+*.youzanyun.com
+*.yzcdn.cn
 
-! ===== 有赞 =====
-||youzan.com^
-||youzanyun.com^
-||yzcdn.cn^
+# ===== 顺丰/物流 =====
+*.marketing-tostc.sf-express.com
+*.vrms-cdntc.sf-express.com
+*.vrms-cdntc2.sf-express.com
+*.marketing-cdn.liulv.net
+*.quantify.liulv.net
+*.logtc.sf-express.com
 
-! ===== 顺丰/物流 =====
-||marketing-tostc.sf-express.com^
-||vrms-cdntc.sf-express.com^
-||vrms-cdntc2.sf-express.com^
-||marketing-cdn.liulv.net^
-||quantify.liulv.net^
-||logtc.sf-express.com^
+# ===== IP 归属地查询 =====
+*.api.ip.sb
+*.api.ipdatacloud.com
 
-! ===== IP 归属地查询 =====
-||api.ip.sb^
-||api.ipdatacloud.com^
+# ===== 友盟（U-Push 推送也走这些域名，拦截后部分通知会延迟）=====
+*.umeng.com
+*.umengcloud.com
+*.ulogs.umeng.com
+*.ulogs.umengcloud.com
+*.alog.umengcloud.com
+*.errlog.umeng.com
+*.errnewlog.umeng.com
 
-! ===== 友盟（U-Push 推送也走这些域名，拦截后部分通知会延迟）=====
-||umeng.com^
-||umengcloud.com^
-||ulogs.umeng.com^
-||ulogs.umengcloud.com^
-||alog.umengcloud.com^
-||errlog.umeng.com^
-||errnewlog.umeng.com^
+# ===== 清流遗留关键词（域名未确认，暂不生效）=====
+# 确认后在上方按 *.完整域名 格式补入
+# adintl  /  sofire  /  rcpc-sdk-access  /  analytics  /  track.
